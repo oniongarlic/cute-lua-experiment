@@ -7,7 +7,17 @@ ApplicationWindow {
     width: 800
     height: 480
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("Lua and Qt Experiment")
+
+    menuBar: MenuBar {
+        Menu {
+            title: "&File"
+            Action {
+                text: "&Quit"
+                onTriggered: Qt.quit()
+            }
+        }
+    }
 
     QtObject {
         id: testingThing
@@ -121,7 +131,7 @@ ApplicationWindow {
         }        
     }
 
-    footer: ToolBar {
+    header: ToolBar {
         RowLayout {
             ToolButton {
                 text: "Run"
