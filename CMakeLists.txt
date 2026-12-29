@@ -9,11 +9,11 @@ find_package(PkgConfig REQUIRED)
 
 # find_package(Lua REQUIRED)
 
-pkg_check_modules(LUA REQUIRED lua5.3)
+pkg_check_modules(LUA REQUIRED lua5.4)
 
 include_directories(${LUA_INCLUDE_DIRS})
 
-qt_standard_project_setup(REQUIRES 6.5)
+qt_standard_project_setup(REQUIRES 6.6)
 
 qt_add_executable(appluatestsol2
     main.cpp
