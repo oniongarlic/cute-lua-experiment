@@ -74,6 +74,7 @@ int main(int argc, char *argv[])
 
     // ??  double free or corruption (!prev)
     registerObject(engine, hl, "rect");
+    registerObject(engine, hl, "pallo");
 
     return app.exec();
 }

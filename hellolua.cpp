@@ -262,8 +262,43 @@ bool HelloLua::invokeCoroutine(const QString &func)
         qDebug() << "Done...";
         return true;
     }
+
     delete c;
+    qWarning("no valid coroutine");
     return false;
+}
+
+void HelloLua::registerQObjectPropertySetter(QObject *obj, sol::table &luaObject, QMetaProperty &prop)
+{
+    std::string name = prop.name();
+    std::string setter = "set_"+name;
+
+    qDebug() << "Adding setter for " << name << setter << prop.typeId();
+
+    switch (prop.typeId()) {
+    case QMetaType::Bool:
+    case QMetaType::Int:
+        luaObject[setter] = [obj, name](sol::variadic_args args) {
+            if (args.size()!=1) {
+                qWarning() << "Setter takes only only one argument" << name;
+                return false;
+            }
+            auto tmp=args.get<int>();
+            return obj->setProperty(name.c_str(), tmp);
+        };
+        break;
+    case QMetaType::Float:
+    case QMetaType::Double:
+        luaObject[setter] = [obj, name](sol::variadic_args args) {
+            if (args.size()!=1) {
+                qWarning() << "Setter takes only only one argument" << name;
+                return false;
+            }
+            auto tmp=args.get<double>();
+            return obj->setProperty(name.c_str(), tmp);
+        };
+        break;
+    }
 }
 
 void HelloLua::registerQObjectProperties(QObject *obj, const QMetaObject* metaObject, std::string &name, sol::table &luaObject)
@@ -272,7 +307,11 @@ void HelloLua::registerQObjectProperties(QObject *obj, const QMetaObject* metaOb
         QMetaProperty prop = metaObject->property(i);
         std::string name = prop.name();
 
-        qDebug() << "Binding property" << i << prop.name() << prop.isScriptable() << prop.isReadable() << metaObject->className() << prop.typeId();
+        qDebug() << "Binding property" << i << prop.name() << prop.isScriptable() << prop.isReadable() << prop.isWritable() << metaObject->className() << prop.typeId();
+
+        if (prop.isWritable()) {
+            registerQObjectPropertySetter(obj, luaObject, prop);
+        }
 
         switch (prop.typeId()) {
         case QMetaType::Bool:
@@ -319,7 +358,7 @@ void HelloLua::registerQObjectProperties(QObject *obj, const QMetaObject* metaOb
             break;
         case QMetaType::QPointF:
             luaObject[name] = [obj, name]() {
-                QPointF p=obj->property(name.c_str()).toPoint();
+                QPointF p=obj->property(name.c_str()).toPointF();
                 return p;
             };
             break;

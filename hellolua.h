@@ -45,6 +45,7 @@ public:
     void registerQObject(QObject *obj, bool propterties=true, bool methods=true);
 
 signals:
+    void scriptError();
 
 protected:
     void registerQObjectProperties(QObject *obj, const QMetaObject *metaObject, std::string &name, sol::table &luaObject);
@@ -52,6 +53,7 @@ protected:
     void prepareArguments(sol::variadic_args &args, const QMetaMethod &method);
 
     QString debugTable(sol::table &table);
+    void registerQObjectPropertySetter(QObject *obj, sol::table &luaObject, QMetaProperty &prop);
 private:
     sol::state lua;
     QString error;

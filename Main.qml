@@ -5,7 +5,7 @@ import QtQuick.Layouts
 
 ApplicationWindow {
     width: 800
-    height: 480
+    height: 600
     visible: true
     title: qsTr("Lua and Qt Experiment")
 
@@ -102,12 +102,15 @@ ApplicationWindow {
 
     ColumnLayout {
         anchors.fill: parent
+        anchors.margins: 8
+        spacing: 8
         Label {
             text: "Script"
         }
 
         TextArea {
             id: scriptText
+            Layout.minimumHeight: 80
             Layout.fillHeight: true
             Layout.fillWidth: true
         }
@@ -116,8 +119,20 @@ ApplicationWindow {
             id: r
             objectName: "rect"
             color: "red"
-            height: 2
+            height: 100
             Layout.fillWidth: true
+
+            Rectangle {
+                id: b
+                color: "blue"
+                objectName: "pallo"
+                x: 10
+                y: 10
+                width: 8
+                height: 8
+                radius: 4
+            }
+
         }
 
         Label {
@@ -126,6 +141,7 @@ ApplicationWindow {
 
         TextArea {
             id: scriptSetupText
+            Layout.minimumHeight: 80
             Layout.fillHeight: true
             Layout.fillWidth: true
         }        
@@ -140,7 +156,7 @@ ApplicationWindow {
                 }
             }
             ToolButton {
-                text: "Set"
+                text: "Setup"
                 onClicked: {
                     lua.setScript(scriptSetupText.text);
                 }
